@@ -495,9 +495,22 @@ app.get("/api/admin/me", requireAdminAuth, (req, res) => {
 // -----------------------------------------------------------------------------
 app.get("/api/admin/stats", requireAdminAuth, async (req, res) => {
   try {
+    // [T64 fix, 2026-11-28] Previously unscoped by vault_address — same
+    // stale-cross-generation-counting risk as T35/T38/T40/T41/T56, just never
+    // applied to this endpoint. Found live: /admin's "Total Payments" (31)
+    // didn't match the real on-chain PaymentExecuted count (8) for the
+    // current vault — the unscoped query was summing every past contract
+    // redeployment's rows together, not just the live one. Scoping both
+    // queries to the currently configured vault fixes it.
     const [subResult, payResult] = await Promise.all([
-      db.pool.query("SELECT COUNT(*) as total, status FROM subscriptions GROUP BY status"),
-      db.pool.query("SELECT COUNT(*) as total, COALESCE(SUM(merchant_received::numeric), 0) as volume FROM payments"),
+      db.pool.query(
+        "SELECT COUNT(*) as total, status FROM subscriptions WHERE LOWER(vault_address) = LOWER($1) GROUP BY status",
+        [process.env.VAULT_ADDRESS]
+      ),
+      db.pool.query(
+        "SELECT COUNT(*) as total, COALESCE(SUM(merchant_received::numeric), 0) as volume FROM payments WHERE LOWER(vault_address) = LOWER($1)",
+        [process.env.VAULT_ADDRESS]
+      ),
     ]);
 
     const statusCounts = {};
