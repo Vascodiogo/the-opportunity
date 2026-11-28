@@ -1294,7 +1294,7 @@ const res = await fetch(
                 { done: false, active: false, label: "Security audit", detail: "No funding secured — internal review in the meantime, no date set" },
                 { done: false, active: true,  label: "WooCommerce plugin", detail: "Built & activation-tested on WordPress — checkout flow not yet verified" },
                 { done: false, active: false, label: "Keeper bot v2 — parallel scaling", detail: "25 parallel EOAs · Gelato/Chainlink beyond 50 merchants" },
-                { done: false, active: false, label: "Base Mainnet launch — date not yet set", detail: "Audit-gated · 10 founding spots" },
+                { done: false, active: false, label: "Base Mainnet launch — date not yet set", detail: "Audit-gated" },
               ],
             },
             {
