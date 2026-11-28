@@ -340,10 +340,10 @@ export default function Pricing({ isDark = false, onToggleTheme, onLaunchApp }) 
           {"Ready to start?"}
         </p>
         <h2 style={{ fontSize: 32, fontWeight: 700, color: text, margin: "0 0 16px", letterSpacing: "-0.02em" }}>
-          {"Become a founding merchant."}
+          {"Apply to become a merchant."}
         </h2>
         <p style={{ color: muted, fontSize: 15, margin: "0 auto 36px", maxWidth: 480, fontWeight: 300, lineHeight: 1.7 }}>
-          {"First 10 approved merchants get 0% protocol fees for 3 months. We review every application personally."}
+          {"We review every application personally."}
         </p>
         <button onClick={scrollToApply} style={{
           background: "linear-gradient(135deg, #34d399, #3b82f6)",
