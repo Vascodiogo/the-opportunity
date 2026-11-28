@@ -153,20 +153,6 @@ export default function Pricing({ isDark = false, onToggleTheme, onLaunchApp }) 
         </p>
       </section>
 
-      {/* ── Founding Offer Banner ── */}
-      <div style={{ maxWidth: 960, margin: "0 auto 48px", padding: "0 40px" }}>
-        <div style={{
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 10,
-          background: isDark ? "rgba(251,191,36,0.08)" : "rgba(251,191,36,0.06)",
-          border: "0.5px solid rgba(251,191,36,0.3)",
-          borderRadius: 12, padding: "14px 24px",
-          fontSize: 13, color: "#fbbf24", fontWeight: 500,
-        }}>
-          <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#fbbf24", display: "inline-block", flexShrink: 0 }}/>
-          {"Founding merchant offer · First 10 approved merchants get 0% protocol fees for 3 months on any plan."}
-        </div>
-      </div>
-
       {/* ── Tier Cards ── */}
       <section style={{ maxWidth: 960, margin: "0 auto", padding: "0 40px 24px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 20 }}>
