@@ -4,7 +4,7 @@
 
 ## Product
 
-- [Homepage](https://authonce.io/): product overview, pricing, fee calculator, founding merchant offer
+- [Homepage](https://authonce.io/): product overview, pricing, fee calculator
 - [Web3 integration docs](https://authonce.io/docs/web3): SubscriptionVault and MerchantRegistry contract integration
 - [AI agent integration docs](https://authonce.io/docs/ai-agents): ERC-1271 smart-wallet and AI-agent subscription flows
 - [Status](https://authonce.io/status): protocol status

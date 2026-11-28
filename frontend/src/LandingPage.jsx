@@ -222,7 +222,7 @@ function ApplyForm({ isDark }) {
       }}>
         {status === "loading"
           ? ("Submitting…")
-          : ("Apply for founding merchant access →")}
+          : ("Apply to become a merchant →")}
       </button>
 
       <p style={{ fontSize: 11, color: muted, textAlign: "center", marginTop: 12, marginBottom: 0 }}>
@@ -793,7 +793,7 @@ export default function LandingPage({ onLaunchApp, isDark, onToggleTheme }) {
               border: "none", borderRadius: 12, padding: "15px 34px",
               color: "#080c14", fontSize: 15, fontWeight: 800, cursor: "pointer", letterSpacing: "-0.01em",
             }}>
-              {"Apply as founding merchant →"}
+              {"Apply to become a merchant →"}
             </button>
             <a href="#how-it-works" style={{
               background: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)",
